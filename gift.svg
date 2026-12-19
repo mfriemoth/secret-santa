@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 92">
+  <g id="sprig" fill="none" stroke="#276552" stroke-width="3" stroke-linecap="round">
+    <path d="M46 75Q24 68 11 49m8 9-2-12m8 18-1-13m8 17 1-12M19 58 7 56m18 8-15-1m22 5-14 3"/>
+    <path d="M36 75 18 78m8-1-6 5" stroke="#538c70"/>
+  </g>
+  <use href="#sprig" transform="translate(132) scale(-1 1)"/>
+  <path fill="none" stroke="#bb2c36" stroke-width="6" d="M66 30C60 5 41 3 42 17q1 12 24 13C72 5 91 3 90 17Q89 29 66 30Z"/>
+  <rect x="37" y="38" width="58" height="44" rx="5" fill="#cb343e"/>
+  <path fill="#aa2431" d="M37 40h58v11H37z"/>
+  <rect x="33" y="29" width="66" height="17" rx="4" fill="#e34c4c"/>
+  <path fill="#f6c263" d="M60 29h12v53H60z"/>
+  <path fill="#ffda86" d="M59 29h14v17H59z"/>
+  <g fill="#daa142">
+    <path id="star" d="M22 18q1 9 8 10-7 1-8 10-1-9-8-10 7-1 8-10"/>
+    <use href="#star" x="88" y="3"/>
+    <circle cx="100" cy="15" r="2.5"/><circle cx="32" cy="10" r="2"/>
+  </g>
+</svg>

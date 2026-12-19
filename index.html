@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Santa</title>
+  <link rel="icon" href="gift.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="santa.js" defer></script>
+</head>
+<body>
+  <main>
+    <img src="gift.svg" width="132" height="92" alt="">
+
+    <form id="draw" hidden>
+      <h1>Secret Santa</h1>
+      <p>Draw names without spoiling the surprise.</p>
+      <label for="names">Participants <span>One name per line</span></label>
+      <textarea id="names" rows="5" placeholder="Alex&#10;Jamie&#10;Taylor" spellcheck="false" required></textarea>
+      <p id="error" role="alert"></p>
+      <button>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3.5-1.4 5-3.3M14 9.3C15.5 7.4 17 6 19 6h2m-3-3 3 3-3 3"/>
+        </svg>
+        Draw names
+      </button>
+    </form>
+
+    <section id="links" hidden>
+      <h1>Your links</h1>
+      <p>Send each person their own link by text or email. Anyone with the link can reveal the match.</p>
+      <ul></ul>
+      <p id="status" role="status"></p>
+      <button id="reset" class="secondary">Start a new draw</button>
+    </section>
+
+    <section id="invitation" hidden>
+      <h1 id="greeting"></h1>
+      <p>Who are you Secret Santa for?</p>
+      <button id="reveal">Reveal my match</button>
+    </section>
+
+    <section id="match" hidden aria-live="polite">
+      <p>You’re Secret Santa for…</p>
+      <h1 id="recipient"></h1>
+      <button id="hide" class="secondary">Hide my match</button>
+    </section>
+
+    <section id="invalid" hidden>
+      <h1>Incomplete link</h1>
+      <p>Ask your host to resend your Secret Santa link.</p>
+    </section>
+
+    <noscript>Turn on JavaScript to use Secret Santa.</noscript>
+  </main>
+  <template id="link-row">
+    <li>
+      <label><span></span><input readonly type="text"></label>
+      <button>Copy</button>
+    </li>
+  </template>
+</body>
+</html>

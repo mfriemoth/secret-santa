@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 410">
+  <defs>
+    <path id="pine" d="M0 0-25 55-13 51-39 96-23 91-54 143-32 138-68 199Q0 186 68 199L32 138 54 143 23 91 39 96 13 51 25 55Z"/>
+    <g id="grove">
+      <use href="#pine" transform="translate(0 55) scale(.62)"/>
+      <use href="#pine" transform="translate(58 8) scale(.92)"/>
+      <use href="#pine" transform="translate(118 73) scale(.6)"/>
+      <use href="#pine" transform="translate(166 46) scale(.76)"/>
+      <use href="#pine" transform="translate(222 90) scale(.48)"/>
+    </g>
+    <g id="fir">
+      <use href="#pine"/>
+      <path fill="#eef8f6" d="M0 0-25 55-7 44 2 48 9 43 25 55ZM-13 51-39 96-15 82-6 86 5 78 20 85 39 96 13 51Q2 66-13 51M-23 91-54 143-27 128-14 133-1 121 11 131 24 126 54 143 23 91 7 100-3 95-12 102Z"/>
+    </g>
+  </defs>
+  <g fill="#b5d5cd">
+    <use href="#grove" x="-40" y="56"/>
+    <use href="#grove" x="200" y="111"/>
+    <use href="#grove" transform="translate(540 165) scale(-.72 .72)"/>
+    <use href="#grove" x="940" y="146"/>
+    <use href="#grove" x="1150" y="103"/>
+    <use href="#grove" x="1360" y="40"/>
+    <path d="M0 206Q720 355 1440 193V410H0Z"/>
+  </g>
+  <path fill="#f7fcfa" d="M0 237C500 325 863 354 1440 221V410H0Z"/>
+  <g fill="#80afa5">
+    <use href="#grove" x="-30" y="112"/>
+    <use href="#grove" transform="translate(134 199) scale(.7)"/>
+    <use href="#grove" transform="translate(1430 100) scale(-1 1)"/>
+    <use href="#grove" transform="translate(1280 210) scale(-.68 .68)"/>
+  </g>
+  <path fill="#dceee9" d="M0 259C380 309 763 434 1440 248V410H0Z"/>
+  <g fill="#4f887c">
+    <use href="#fir" transform="translate(49 40) scale(1.5)"/>
+    <use href="#fir" transform="translate(170 164) scale(.97)"/>
+    <use href="#fir" transform="translate(1270 177) scale(.89)"/>
+    <use href="#fir" transform="translate(1380 57) scale(1.46)"/>
+  </g>
+  <path fill="#f7fcfa" d="M0 305C389 326 497 424 902 372Q1225 316 1440 309V410H0Z"/>
+</svg>
