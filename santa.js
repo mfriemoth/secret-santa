@@ -5,6 +5,7 @@ const statusMessage = document.querySelector('#status');
 const invitation = document.querySelector('#invitation');
 const match = document.querySelector('#match');
 const storageKey = `secret-santa:${location.pathname}`;
+const paddingSeparator = 0;
 
 function parseNames(text) {
   const participants = text.split('\n').map(name => name.trim()).filter(Boolean);
@@ -29,36 +30,66 @@ function drawRecipients(participants) {
   return recipients;
 }
 
-function makeLink(name, recipient) {
-  const bytes = new TextEncoder().encode(JSON.stringify([name, recipient]));
-  const token = btoa(String.fromCharCode(...bytes))
-    .replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
-  return `${location.href.split(/[?#]/)[0]}#${token}`;
+function makeLinks(participants, recipients, giftLimit) {
+  const encoder = new TextEncoder();
+  const encode = value => encoder.encode(JSON.stringify(value));
+  const sizes = participants.map(name => encode(name).length);
+  const longest = participants[sizes.indexOf(Math.max(...sizes))];
+  const maxAssignmentSize = encode([longest, longest, giftLimit]).length;
+  const baseUrl = location.href.split(/[?#]/)[0];
+
+  return participants.map((name, i) => {
+    const assignment = encode([name, recipients[i], giftLimit]);
+    const paddingSize = 4 + maxAssignmentSize - assignment.length;
+    const bytes = new Uint8Array(paddingSize + 1 + assignment.length);
+    crypto.getRandomValues(bytes.subarray(0, paddingSize));
+    bytes[paddingSize] = paddingSeparator;
+    bytes.set(assignment, paddingSize + 1);
+    const token = btoa(String.fromCharCode(...bytes))
+      .replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+    return { name, url: `${baseUrl}#${token}` };
+  });
 }
 
 function readLink(token) {
   const binary = atob(token.replaceAll('-', '+').replaceAll('_', '/'));
   const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
-  const pair = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
-  if (!Array.isArray(pair) || pair.length !== 2 || !pair.every(name => typeof name === 'string' && name.trim())) {
+  const assignment = bytes.subarray(bytes.lastIndexOf(paddingSeparator) + 1);
+  const data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(assignment));
+  if (!Array.isArray(data) || ![2, 3].includes(data.length)) {
     throw new Error('Invalid Secret Santa link.');
   }
-  return pair;
+  const [name, recipient, giftLimit] = data;
+  if (![name, recipient].every(value => typeof value === 'string' && value.trim())) {
+    throw new Error('Invalid participant name.');
+  }
+  if (giftLimit !== undefined && (!Number.isFinite(giftLimit) || giftLimit < 0.01)) {
+    throw new Error('Invalid gift limit.');
+  }
+  return { name, recipient, giftLimit };
 }
 
 function showInvitation(token) {
-  let pair;
+  let assignment;
   try {
-    pair = readLink(token);
+    assignment = readLink(token);
   } catch {
     document.querySelector('#invalid').hidden = false;
     return;
   }
-  document.querySelector('#greeting').textContent = `Hello, ${pair[0]}!`;
+  const { name, recipient, giftLimit } = assignment;
+  document.querySelector('#greeting').textContent = `Hello, ${name}!`;
+  if (giftLimit !== undefined) {
+    const reminder = document.querySelector('#gift-reminder');
+    reminder.querySelector('strong').textContent = giftLimit.toLocaleString('en-US', {
+      style: 'currency', currency: 'USD', minimumFractionDigits: Number.isInteger(giftLimit) ? 0 : 2
+    });
+    reminder.hidden = false;
+  }
   invitation.hidden = false;
   document.querySelector('#reveal').onclick = () => {
     invitation.hidden = true;
-    document.querySelector('#recipient').textContent = pair[1];
+    document.querySelector('#recipient').textContent = recipient;
     match.hidden = false;
     document.querySelector('#hide').focus();
   };
@@ -124,7 +155,8 @@ draw.onsubmit = event => {
     return;
   }
   const recipients = drawRecipients(participants);
-  const entries = participants.map((name, i) => ({ name, url: makeLink(name, recipients[i]) }));
+  const giftLimit = document.querySelector('#gift-limit').valueAsNumber;
+  const entries = makeLinks(participants, recipients, giftLimit);
   try {
     localStorage.setItem(storageKey, JSON.stringify(entries));
   } catch {
